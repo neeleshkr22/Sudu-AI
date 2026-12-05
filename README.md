@@ -261,38 +261,6 @@ The model proposed, and this repo contains, a Vue 3 + Pinia + Vite client and an
 - JWT login for `manager` / `sudu-demo`, pagination, and plant timezone `Asia/Kolkata`.
 - Jest tests for the score, the validator, and the HTTP API; Vitest tests for the table and the date wording.
 
-The score function below is the part of that output that encodes the product rule. It is in `backend/src/services/priority.js` unchanged aside from living next to the date helper.
-
-```js
-function computePriorityScore({ quantity, dueDate }, now = new Date(), timeZone = 'Asia/Kolkata') {
-  const days = daysUntil(dueDate, now, timeZone);
-  let urgency;
-  if (days < 0) urgency = 100;
-  else if (days === 0) urgency = 92;
-  else if (days >= 45) urgency = 8;
-  else urgency = Math.round(92 - (days / 45) * 84);
-
-  const quantityFactor = Math.round((Math.min(quantity, 1000) / 1000) * 100);
-  const score = Math.round(urgency * 0.65 + quantityFactor * 0.35);
-  return Math.max(0, Math.min(100, score));
-}
-```
-
-**How it was used**
-
-The structure was kept: modular API, forward-only status, write-time priority, and tests around those rules. It was not treated as finished until `npm test` passed. The interview notes in `INTERVIEW_PREP.md` were written so every one of those choices can be explained without opening the chat again.
-
-### 2. Install the stack instead of assuming it
-
-**Prompt**
-
-```text
-you have to buld this project from scrath like donwloading vue etc everything
-```
-
-**Relevant output**
-
-Install Vue, Pinia, Vite, Vitest, and Vue Test Utils in `frontend`, and Express, JWT, Jest, and Supertest in `backend`, with npm. Do not vendor `node_modules`. Use Node’s built-in SQLite rather than a native module so the install does not need a C++ build chain.
 
 **How it was used**
 
