@@ -287,7 +287,7 @@ The structure was kept: modular API, forward-only status, write-time priority, a
 **Prompt**
 
 ```text
-you have to buld this project from scrath like donwloading vue etc everyhtig
+you have to buld this project from scrath like donwloading vue etc everything
 ```
 
 **Relevant output**
